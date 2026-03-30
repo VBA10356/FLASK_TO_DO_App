@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO DO LIST</title>
+    <style>
+        table,th,td{
+            
+            border-collapse: collapse;
+            padding: 20px;
+
+        }
+
+        #main{
+
+            background-color: rgb(135, 174, 209);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border-radius: 10px;
+            
+        }
+
+        table{
+            width: 70%;
+            text-align: center;
+        }
+
+        
+        
+    </style>
+</head>
+<body>
+    <h1>TO DO LIST</h1>
+    
+
+    
+    <h3 id="main">
+
+        <div id="newTask">
+            <form action="{{url_for('create_item')}}" method="post">
+                <input type="text" name="name" placeholder="Task Name" required>
+                <input type="text" name="description" placeholder="Task Description">
+                <button type="submit">CREATE NEW TASK</button>
+            </form>
+        </div>
+
+        <table>
+            {% for item in item_data %}
+            <tr>
+                {% for key,value in item.items() %}
+                <td>{{value}}</td>
+                {% endfor %}
+                <td>
+                    <form action="{{url_for('delete_item')}}" method="post">
+                        <input type="hidden" name="id" value="{{item.id}}">
+                        <button type="submit">DEL</button>
+                    </form>
+                </td>
+                <td>
+                    <form action="{{url_for('update_item')}}" method="post" class="hidden1">
+                        <input type="hidden" name="id" value="{{item.id}}" >
+                        <input type="text" name="name" value="{{item.name}}" placeholder="Name" required>
+                        <input type="text" name="description" value="{{item.description}}" placeholder="Description">
+                        <button type="submit">UPDATE</button>
+                    </form>
+                </td>
+                
+                
+            </tr>
+            <br>
+            {% endfor %}
+        </table>
+        
+    </h3>
+
+
+    
+    
+
+</body>
+</html>
